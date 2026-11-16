@@ -6,6 +6,7 @@ use App\Repository\MenuRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use symfony\component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: MenuRepository::class)]
 class Menu
@@ -16,22 +17,28 @@ class Menu
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['menu:read'])]
     private ?string $titre = null;
 
     #[ORM\Column]
-    private ?int $nombre_personne_minimum = null;
+    #[Groups(['menu:read'])]
+    private ?int $nombrePersonneMinimum = null;
 
     #[ORM\Column]
-    private ?float $prix_par_personne = null;
+    #[Groups(['menu:read'])]
+    private ?float $prixParPersonne = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['menu:read'])]
     private ?string $regime = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['menu:read'])]
     private ?string $description = null;
 
     #[ORM\Column]
-    private ?int $quantite_restante = null;
+    #[Groups(['menu:read'])]
+    private ?int $quantiteRestante = null;
 
     /**
      * @var Collection<int, Plat>
@@ -39,12 +46,12 @@ class Menu
     #[ORM\ManyToMany(targetEntity: Plat::class, inversedBy: 'mennus')]
     private Collection $plats;
 
-    
+
     #[ORM\ManyToOne(inversedBy: 'menus')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Theme $theme = null;
 
-   
+
     #[ORM\ManyToOne(inversedBy: 'menus')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Regime $regimeEntity = null;
@@ -80,24 +87,24 @@ class Menu
 
     public function getNombrePersonneMinimum(): ?int
     {
-        return $this->nombre_personne_minimum;
+        return $this->nombrePersonneMinimum;
     }
 
     public function setNombrePersonneMinimum(int $nombre_personne_minimum): static
     {
-        $this->nombre_personne_minimum = $nombre_personne_minimum;
+        $this->nombrePersonneMinimum = $nombre_personne_minimum;
 
         return $this;
     }
 
     public function getPrixParPersonne(): ?float
     {
-        return $this->prix_par_personne;
+        return $this->prixParPersonne;
     }
 
     public function setPrixParPersonne(float $prix_par_personne): static
     {
-        $this->prix_par_personne = $prix_par_personne;
+        $this->prixParPersonne = $prix_par_personne;
 
         return $this;
     }
@@ -128,12 +135,12 @@ class Menu
 
     public function getQuantiteRestante(): ?int
     {
-        return $this->quantite_restante;
+        return $this->quantiteRestante;
     }
 
     public function setQuantiteRestante(int $quantite_restante): static
     {
-        $this->quantite_restante = $quantite_restante;
+        $this->quantiteRestante = $quantite_restante;
 
         return $this;
     }
@@ -169,7 +176,7 @@ class Menu
 
     public function setTheme(?Theme $theme): static
     {
-        $this->theme->$theme;
+        $this->theme = $theme;
 
         return $this;
     }
@@ -207,10 +214,10 @@ class Menu
     public function removeCommande(Commande $commande): static
     {
         if ($this->commandes->removeElement($commande) && $commande->getMenu() === $this) {
-           // set the owning side to null (unless already changed)
-             {
+            // set the owning side to null (unless already changed)
+            {
                 $commande->setMenu($this);
-             }
+            }
         }
 
         return $this;

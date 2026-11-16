@@ -4,6 +4,8 @@ namespace App\Controller;
 
 use App\Entity\Menu;
 use App\Repository\MenuRepository;
+use App\Repository\RegimeRepository;
+use App\Repository\ThemeRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -14,6 +16,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 
+
 #[Route('/api/menu', name: 'app_api_menu_')]
 final class MenuController extends AbstractController
 {
@@ -22,19 +25,32 @@ final class MenuController extends AbstractController
         private MenuRepository $repository,
         private SerializerInterface $serializer,
         private UrlGeneratorInterface $urlGenerator,
+        private ThemeRepository $themeRepository,
+        private RegimeRepository $regimeRepository,
+
     ) {}
     //CREATE
     #[Route(name: 'new', methods: 'POST')]
     public function new(Request $request): JsonResponse
     {
         $menu = $this->serializer->deserialize($request->getContent(), Menu::class, 'json');
+        //Transformation du json en tableau
+        $data = json_decode($request->getContent(), true);
+        //Affecter un theme  à un menu
+        $theme = $this->themeRepository->find($data['themeId']);
+        //Mise à jour de la relation
+        $menu->setTheme($theme);
+        //Affecter un regime à un menu
+        $regime = $this->regimeRepository->find($data['regimeId']);
+        //Mise à jour de la relation
+        $menu->setRegimeEntity($regime);
 
         // file d'attente pour que tous les new objects en bdd soient listés et suivis par doctrine
         $this->manager->persist($menu);
         // Push the new objects in the DTB
         $this->manager->flush();
 
-        $responseData = $this->serializer->serialize($menu, 'json');
+        $responseData = $this->serializer->serialize($menu, 'json', ['groups' => 'menu:read']);
         $location = $this->urlGenerator->generate(
             'app_api_menu_show',
             ['id' => $menu->getId()],
@@ -50,7 +66,7 @@ final class MenuController extends AbstractController
 
         $menu = $this->repository->findOneBy(['id' => $id]);
         if ($menu) {
-            $responseData = $this->serializer->serialize($menu, 'json');
+            $responseData = $this->serializer->serialize($menu, 'json', ['groups' => 'menu:read']);
             return new JsonResponse($responseData, Response::HTTP_OK, [], true);
         }
 
