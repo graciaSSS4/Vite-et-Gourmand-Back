@@ -3,10 +3,9 @@
 namespace App\Entity;
 
 use App\Repository\CommandeRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use symfony\component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: CommandeRepository::class)]
 class Commande
@@ -17,34 +16,43 @@ class Commande
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $numero_commande = null;
+    #[Groups(['commande:read'])]
+    private ?string $numeroCommande = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $date_commande = null;
+    #[Groups(['commande:read'])]
+    private ?\DateTime $dateCommande = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $date_prestation = null;
+    #[Groups(['commande:read'])]
+    private ?\DateTime $datePrestation = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $heure_livraison = null;
+    #[Groups(['commande:read'])]
+    private ?string $heureLivraison = null;
 
     #[ORM\Column]
-    private ?float $prix_menu = null;
+    #[Groups(['commande:read'])]
+    private ?float $prixMenu = null;
 
     #[ORM\Column]
-    private ?int $nombre_personne = null;
+    #[Groups(['commande:read'])]
+    private ?int $nombrePersonne = null;
 
     #[ORM\Column]
-    private ?float $prix_livraison = null;
+    #[Groups(['commande:read'])]
+    private ?float $prixLivraison = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['commande:read'])]
     private ?string $statut = null;
 
     #[ORM\Column]
-    private ?bool $pret_matériel = null;
+    #[Groups(['commande:read'])]
+    private ?bool $pretMatériel = null;
 
     #[ORM\Column]
-    private ?bool $restitution_materiel = null;
+    private ?bool $restitutionMateriel = null;
 
     #[ORM\ManyToOne(inversedBy: 'commandes')]
     #[ORM\JoinColumn(nullable: false)]
@@ -59,84 +67,84 @@ class Commande
 
     public function getNumeroCommande(): ?string
     {
-        return $this->numero_commande;
+        return $this->numeroCommande;
     }
 
     public function setNumeroCommande(string $numero_commande): static
     {
-        $this->numero_commande = $numero_commande;
+        $this->numeroCommande = $numero_commande;
 
         return $this;
     }
 
     public function getDateCommande(): ?\DateTime
     {
-        return $this->date_commande;
+        return $this->dateCommande;
     }
 
     public function setDateCommande(\DateTime $date_commande): static
     {
-        $this->date_commande = $date_commande;
+        $this->dateCommande = $date_commande;
 
         return $this;
     }
 
     public function getDatePrestation(): ?\DateTime
     {
-        return $this->date_prestation;
+        return $this->datePrestation;
     }
 
     public function setDatePrestation(\DateTime $date_prestation): static
     {
-        $this->date_prestation = $date_prestation;
+        $this->datePrestation = $date_prestation;
 
         return $this;
     }
 
     public function getHeureLivraison(): ?string
     {
-        return $this->heure_livraison;
+        return $this->heureLivraison;
     }
 
     public function setHeureLivraison(string $heure_livraison): static
     {
-        $this->heure_livraison = $heure_livraison;
+        $this->heureLivraison = $heure_livraison;
 
         return $this;
     }
 
     public function getPrixMenu(): ?float
     {
-        return $this->prix_menu;
+        return $this->prixMenu;
     }
 
     public function setPrixMenu(float $prix_menu): static
     {
-        $this->prix_menu = $prix_menu;
+        $this->prixMenu = $prix_menu;
 
         return $this;
     }
 
     public function getNombrePersonne(): ?int
     {
-        return $this->nombre_personne;
+        return $this->nombrePersonne;
     }
 
     public function setNombrePersonne(int $nombre_personne): static
     {
-        $this->nombre_personne = $nombre_personne;
+        $this->nombrePersonne = $nombre_personne;
 
         return $this;
     }
 
     public function getPrixLivraison(): ?float
     {
-        return $this->prix_livraison;
+        return $this->prixLivraison;
     }
 
     public function setPrixLivraison(float $prix_livraison): static
     {
-        $this->prix_livraison = $prix_livraison;
+        $this->prixLivraison = $prix_livraison;
 
         return $this;
     }
@@ -155,24 +163,24 @@ class Commande
 
     public function isPretMatériel(): ?bool
     {
-        return $this->pret_matériel;
+        return $this->pretMatériel;
     }
 
     public function setPretMatériel(bool $pret_matériel): static
     {
-        $this->pret_matériel = $pret_matériel;
+        $this->pretMatériel = $pret_matériel;
 
         return $this;
     }
 
     public function isRestitutionMateriel(): ?bool
     {
-        return $this->restitution_materiel;
+        return $this->restitutionMateriel;
     }
 
     public function setRestitutionMateriel(bool $restitution_materiel): static
     {
-        $this->restitution_materiel = $restitution_materiel;
+        $this->restitutionMateriel = $restitution_materiel;
 
         return $this;
     }
