@@ -87,6 +87,16 @@ final class MenuController extends AbstractController
                 'json',
                 [AbstractNormalizer::OBJECT_TO_POPULATE => $menu]
             );
+            //Transformation du json en tableau
+            $data = json_decode($request->getContent(), true);
+            //Affecter un theme  à un menu
+            $theme = $this->themeRepository->find($data['themeId']);
+            //Mise à jour de la relation
+            $menu->setTheme($theme);
+            //Affecter un regime à un menu
+            $regime = $this->regimeRepository->find($data['regimeId']);
+            //Mise à jour de la relation
+            $menu->setRegimeEntity($regime);
 
             $this->manager->flush();
             return new JsonResponse(null, Response::HTTP_NO_CONTENT);
