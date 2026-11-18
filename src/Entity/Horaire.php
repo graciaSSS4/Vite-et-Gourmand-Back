@@ -17,10 +17,10 @@ class Horaire
     private ?string $jour = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $heure_ouverture = null;
+    private ?string $heureOuverture = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $heure_fermeture = null;
+    private ?string $heureFermeture = null;
 
     public function getId(): ?int
     {
@@ -39,26 +39,26 @@ class Horaire
         return $this;
     }
 
-    public function getheure_ouverture(): ?string
+    public function getheureOuverture(): ?string
     {
-        return $this->heure_ouverture;
+        return $this->heureOuverture;
     }
 
-    public function setheure_ouverture(string $heure_ouverture): static
+    public function setheureOuverture(string $heure_ouverture): static
     {
-        $this->heure_ouverture = $heure_ouverture;
+        $this->heureOuverture = $heure_ouverture;
 
         return $this;
     }
 
-    public function getheure_fermeture(): ?string
+    public function getheureFermeture(): ?string
     {
-        return $this->heure_fermeture;
+        return $this->heureFermeture;
     }
 
-    public function setheure_fermeture(string $heure_fermeture): static
+    public function setheureFermeture(string $heure_fermeture): static
     {
-        $this->heure_fermeture = $heure_fermeture;
+        $this->heureFermeture = $heure_fermeture;
 
         return $this;
     }
