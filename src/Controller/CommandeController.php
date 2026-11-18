@@ -16,7 +16,7 @@ use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 
 
-#[Route('/api/commande_', name: 'commande')]
+#[Route('/api/commande', name: 'app_api_commande_')]
 final class CommandeController extends AbstractController
 {
     public function __construct(

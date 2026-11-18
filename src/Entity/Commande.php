@@ -49,7 +49,7 @@ class Commande
 
     #[ORM\Column]
     #[Groups(['commande:read'])]
-    private ?bool $pretMatériel = null;
+    private ?bool $pretMateriel = null;
 
     #[ORM\Column]
     private ?bool $restitutionMateriel = null;
@@ -161,14 +161,14 @@ class Commande
         return $this;
     }
 
-    public function isPretMatériel(): ?bool
+    public function isPretMateriel(): ?bool
     {
-        return $this->pretMatériel;
+        return $this->pretMateriel;
     }
 
-    public function setPretMatériel(bool $pret_matériel): static
+    public function setPretMateriel(bool $pret_materiel): static
     {
-        $this->pretMatériel = $pret_matériel;
+        $this->pretMateriel = $pret_materiel;
 
         return $this;
     }
@@ -192,7 +192,7 @@ class Commande
 
     public function setMenu(?Menu $menu): static
     {
-        $this->menu->$menu;
+        $this->menu = $menu;
 
         return $this;
     }
