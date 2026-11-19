@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use symfony\component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: PlatRepository::class)]
 class Plat
@@ -17,9 +18,11 @@ class Plat
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $titre_plat = null;
+    #[Groups(['plat:read'])]
+    private ?string $titrePlat = null;
 
     #[ORM\Column(type: Types::BLOB)]
+    #[Groups(['plat:read'])]
     private mixed $photo = null;
 
     /**
@@ -47,12 +50,12 @@ class Plat
 
     public function getTitrePlat(): ?string
     {
-        return $this->titre_plat;
+        return $this->titrePlat;
     }
 
     public function setTitrePlat(string $titre_plat): static
     {
-        $this->titre_plat = $titre_plat;
+        $this->titrePlat = $titre_plat;
 
         return $this;
     }
