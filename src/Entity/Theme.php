@@ -6,6 +6,7 @@ use App\Repository\ThemeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ThemeRepository::class)]
 class Theme
@@ -13,12 +14,14 @@ class Theme
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['theme:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['theme:read'])]
     private ?string $libelle = null;
 
-    
+
     #[ORM\OneToMany(targetEntity: Menu::class, mappedBy: 'theme')]
     private Collection $menus;
 
@@ -65,8 +68,8 @@ class Theme
     public function removeMenu(Menu $menu): static
     {
         if ($this->menus->removeElement($menu) && $menu->getTheme() === $this) {
-           // set the owning side to null (unless already changed)
-             {
+            // set the owning side to null (unless already changed)
+            {
                 $menu->setTheme(null);
             }
         }
