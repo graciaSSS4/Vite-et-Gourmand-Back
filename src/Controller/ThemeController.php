@@ -19,7 +19,21 @@ final class ThemeController extends AbstractController
         private SerializerInterface $serializer,
     ) {}
 
-    //READ
+    //READ ALL
+    #[Route(name: 'index', methods: 'GET')]
+    public function index(): JsonResponse
+    {
+
+        $theme = $this->repository->findAll();
+        if ($theme) {
+            $responseData = $this->serializer->serialize($theme, 'json', ['groups' => 'theme:read']);
+            return new JsonResponse($responseData, Response::HTTP_OK, [], true);
+        }
+
+        return new JsonResponse(null, Response::HTTP_NOT_FOUND);
+    }
+
+    //READ ONE
     #[Route('/{id}', name: 'show', methods: 'GET')]
     public function show(int $id): JsonResponse
     {
