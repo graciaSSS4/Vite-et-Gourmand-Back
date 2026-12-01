@@ -4,12 +4,14 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Repository\RoleRepository;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\{JsonResponse, Request, Response};
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
 #[Route('/api', name: 'app_api_')]
@@ -19,6 +21,7 @@ final class SecurityController extends AbstractController
         private EntityManagerInterface $manager,
         private SerializerInterface $serializer,
         private RoleRepository $roleRepository,
+        private UserRepository $userRepository,
 
     ) {}
     //SINGIN
@@ -57,5 +60,38 @@ final class SecurityController extends AbstractController
                 'roles' => $user->getRoles()
             ],
         );
+    }
+
+    //ACCOUNT/ME
+    #[Route('/account/me', name: 'me', methods: 'GET')]
+    public function me(): JsonResponse
+    {
+
+        $user = $this->getUser();
+
+        $responseData = $this->serializer->serialize($user, 'json', ['groups' => 'user:read']);
+        return new JsonResponse($responseData, Response::HTTP_OK, [], true);
+    }
+
+    //UPDATE
+    #[Route('/account/edit', name: 'edit', methods: 'PUT')]
+    public function edit(Request $request, UserPasswordHasherInterface $userPasswordHasher): JsonResponse
+    {
+
+        $user = $this->getUser();
+
+        $user = $this->serializer->deserialize(
+            $request->getContent(),
+            User::class,
+            'json',
+            [AbstractNormalizer::OBJECT_TO_POPULATE => $user]
+        );
+        //Transformation du json en tableau
+        $data = json_decode($request->getContent(), true);
+        if (isset($data['password'])) {
+            $user->setPassword($userPasswordHasher->hashPassword($user, $user->getPassword()));
+        }
+        $this->manager->flush();
+        return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
 }
