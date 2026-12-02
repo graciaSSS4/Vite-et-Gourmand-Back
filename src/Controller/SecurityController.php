@@ -94,4 +94,21 @@ final class SecurityController extends AbstractController
         $this->manager->flush();
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
+
+    //DELETE
+    #[Route('/account/delete', name: 'delete', methods: 'DELETE')]
+    public function delete(Request $request): JsonResponse
+    {
+
+        $user = $this->getUser();
+
+        if ($user) {
+
+            $this->manager->remove($user);
+            $this->manager->flush();
+
+            return new JsonResponse(null, Response::HTTP_NO_CONTENT);
+        }
+        return new JsonResponse(null, Response::HTTP_UNAUTHORIZED);
+    }
 }
