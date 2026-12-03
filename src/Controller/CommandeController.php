@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Commande;
 use App\Repository\CommandeRepository;
 use App\Repository\MenuRepository;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -26,7 +27,6 @@ final class CommandeController extends AbstractController
         private UrlGeneratorInterface $urlGenerator,
         private MenuRepository $menuRepository,
 
-
     ) {}
     //CREATE
     #[Route(name: 'new', methods: 'POST')]
@@ -39,6 +39,9 @@ final class CommandeController extends AbstractController
         $menu = $this->menuRepository->find($data['menuId']);
         //Mise à jour de la relation
         $commande->setMenu($menu);
+        $user = $this->getUser();
+        //Mise à jour de la relation
+        $commande->setUser($user);
 
         // file d'attente pour que tous les new objects en bdd soient listés et suivis par doctrine
         $this->manager->persist($commande);

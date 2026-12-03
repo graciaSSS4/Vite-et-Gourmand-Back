@@ -6,6 +6,7 @@ use App\Repository\RegimeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: RegimeRepository::class)]
 class Regime
@@ -13,9 +14,11 @@ class Regime
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['regime:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['regime:read'])]
     private ?string $libelle = null;
 
     /**
@@ -66,10 +69,9 @@ class Regime
 
     public function removeMenu(Menu $menu): static
     {
-        if ($this->menus->removeElement($menu) && $menu->getRegimeEntity() === $this) {
-             {
-            // set the owning side to null (unless already changed)
-             
+        if ($this->menus->removeElement($menu) && $menu->getRegimeEntity() === $this) { {
+                // set the owning side to null (unless already changed)
+
                 $menu->setRegimeEntity(null);
             }
         }
