@@ -5,9 +5,8 @@ namespace App\Entity;
 use App\Repository\PlatRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use symfony\component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: PlatRepository::class)]
 class Plat
@@ -15,15 +14,16 @@ class Plat
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['plat:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
     #[Groups(['plat:read'])]
     private ?string $titrePlat = null;
 
-    #[ORM\Column(type: Types::BLOB)]
+    #[ORM\Column(length: 120)]
     #[Groups(['plat:read'])]
-    private mixed $photo = null;
+    private ?string $photo = null;
 
     /**
      * @var Collection<int, Allergene>
@@ -35,12 +35,12 @@ class Plat
      * @var Collection<int, Menu>
      */
     #[ORM\ManyToMany(targetEntity: Menu::class, mappedBy: 'plats')]
-    private Collection $mennus;
+    private Collection $menus;
 
     public function __construct()
     {
         $this->allergenes = new ArrayCollection();
-        $this->mennus = new ArrayCollection();
+        $this->menus = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -60,12 +60,12 @@ class Plat
         return $this;
     }
 
-    public function getPhoto(): mixed
+    public function getPhoto(): ?string
     {
         return $this->photo;
     }
 
-    public function setPhoto(mixed $photo): static
+    public function setPhoto(string $photo): static
     {
         $this->photo = $photo;
 
@@ -99,25 +99,25 @@ class Plat
     /**
      * @return Collection<int, Menu>
      */
-    public function getMennus(): Collection
+    public function getMenus(): Collection
     {
-        return $this->mennus;
+        return $this->menus;
     }
 
-    public function addMennu(Menu $mennu): static
+    public function addMenu(Menu $menu): static
     {
-        if (!$this->mennus->contains($mennu)) {
-            $this->mennus->add($mennu);
-            $mennu->addPlat($this);
+        if (!$this->menus->contains($menu)) {
+            $this->menus->add($menu);
+            $menu->addPlat($this);
         }
 
         return $this;
     }
 
-    public function removeMennu(Menu $mennu): static
+    public function removeMenu(Menu $menu): static
     {
-        if ($this->mennus->removeElement($mennu)) {
-            $mennu->removePlat($this);
+        if ($this->menus->removeElement($menu)) {
+            $menu->removePlat($this);
         }
 
         return $this;
