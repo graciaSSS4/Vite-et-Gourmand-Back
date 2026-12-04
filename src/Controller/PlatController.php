@@ -86,16 +86,17 @@ final class PlatController extends AbstractController
             );
             //Transformation du json en tableau
             $data = json_decode($request->getContent(), true);
-            if (isset($data['allergeneIds'] as $id)){
-                
-            $this->manager->clear($allergene);
-            
-            //Affecter un allergene  à un plat
-            foreach ($data['allergeneIds'] as $id) {
-                $allergene = $this->allergeneRepository->find($id);
-                //Mise à jour de la relation
-                $plat->addAllergene($allergene);
-            }
+
+            if (isset($data['allergeneIds'])) {
+                $plat->getAllergenes()->clear();
+
+                //Affecter
+                foreach ($data['allergeneIds'] as $allergeneId) {
+                    $allergene = $this->allergeneRepository->find($allergeneId);
+
+                    //Mise à jour de la relation
+                    $plat->addAllergene($allergene);
+                }
             }
             $this->manager->flush();
             return new JsonResponse(null, Response::HTTP_NO_CONTENT);
