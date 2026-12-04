@@ -4,16 +4,19 @@ namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
+
+#[Route('/api/contact', name: 'app_api_contact_')]
 final class ContactController extends AbstractController
 {
-    #[Route('/contact', name: 'app_contact')]
-    public function index(): JsonResponse
+    //CREATE
+    #[Route(name: 'new', methods: 'POST')]
+    public function new(MailerInterface $mailer): JsonResponse
     {
-        return $this->json([
-            'message' => 'Welcome to your new controller!',
-            'path' => 'src/Controller/ContactController.php',
-        ]);
+        //Transformation du json en tableau
+        $data = json_decode($request->getContent(), true);
     }
 }
