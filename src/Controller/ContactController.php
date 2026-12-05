@@ -21,6 +21,9 @@ final class ContactController extends AbstractController
         //Transformation du json en tableau
         $data = json_decode($request->getContent(), true);
 
+        if (!isset($data['email'], $data['titre'], $data['description'])) {
+            return new JsonResponse(['message' => 'Tous les champs sont obligatoires.'], Response::HTTP_BAD_REQUEST);
+        }
         $email = new Email()
             ->from('noreply@viteandgourmand.com')
             ->to('contact@viteandgourmand.com')
