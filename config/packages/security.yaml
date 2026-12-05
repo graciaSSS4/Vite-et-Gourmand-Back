@@ -3,6 +3,9 @@ security:
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "auto"
 
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_EMPLOYEE
+
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
         # used to reload user from session & other features (e.g. switch_user)
@@ -34,7 +37,40 @@ security:
     access_control:
         - { path: ^/api/registration, roles: PUBLIC_ACCESS }
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
-
+        - { path: ^/api/menu, methods: [GET], roles: PUBLIC_ACCESS }
+        - {
+              path: ^/api/menu,
+              methods: [POST, PUT, DELETE],
+              roles: ROLE_EMPLOYEE,
+          }
+        - { path: ^/api/commande, methods: [POST], roles: ROLE_USER }
+        - {
+              path: ^/api/commande,
+              methods: [GET, PUT, DELETE],
+              roles: ROLE_EMPLOYEE,
+          }
+        - { path: ^/api/horaire, methods: [GET], roles: PUBLIC_ACCESS }
+        - {
+              path: ^/api/horaire,
+              methods: [POST, PUT, DELETE],
+              roles: ROLE_EMPLOYEE,
+          }
+        - { path: ^/api/theme, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/regime, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/allergene, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/role, methods: [GET], roles: ROLE_ADMIN }
+        - { path: ^/api/plat, methods: [GET], roles: PUBLIC_ACCESS }
+        - {
+              path: ^/api/plat,
+              methods: [POST, PUT, DELETE],
+              roles: ROLE_EMPLOYEE,
+          }
+        - { path: ^/api/avis/en-attente, methods: [GET], roles: ROLE_EMPLOYEE }
+        - { path: ^/api/avis, methods: [PUT, DELETE], roles: ROLE_EMPLOYEE }
+        - { path: ^/api/avis, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/avis, methods: [POST], roles: ROLE_USER }
+        - { path: ^/api/contact, methods: [POST], roles: PUBLIC_ACCESS }
+        - { path: ^/api, roles: ROLE_USER }
 when@test:
     security:
         password_hashers:
