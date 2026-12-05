@@ -54,7 +54,29 @@ final class AvisController extends AbstractController
         return new JsonResponse($responseData, Response::HTTP_CREATED, ["Location" => $location], true);
     }
 
-    //READ
+    //READ ALL
+    #[Route(name: 'index', methods: 'GET')]
+    public function index(): JsonResponse
+    {
+
+        $avis = $this->repository->findBy(['statut' => 'validé']);
+
+        $responseData = $this->serializer->serialize($avis, 'json', ['groups' => 'avis:read']);
+        return new JsonResponse($responseData, Response::HTTP_OK, [], true);
+    }
+
+    //IN WAITING
+    #[Route('/en-attente', name: 'en_attente', methods: 'GET')]
+    public function enAttente(): JsonResponse
+    {
+
+        $avis = $this->repository->findBy(['statut' => 'en attente']);
+
+        $responseData = $this->serializer->serialize($avis, 'json', ['groups' => 'avis:read']);
+        return new JsonResponse($responseData, Response::HTTP_OK, [], true);
+    }
+
+    //READ ONE
     #[Route('/{id}', name: 'show', methods: 'GET')]
     public function show(int $id): JsonResponse
     {
@@ -65,6 +87,39 @@ final class AvisController extends AbstractController
             return new JsonResponse($responseData, Response::HTTP_OK, [], true);
         }
 
+        return new JsonResponse(null, Response::HTTP_NOT_FOUND);
+    }
+
+
+    //UPDATE
+    #[Route('/{id}/valider', name: 'edit', methods: 'PUT')]
+    public function valider(int $id): JsonResponse
+    {
+
+        $avis = $this->repository->findOneBy(['id' => $id]);
+        if ($avis) {
+            $avis->setStatut('validé');
+
+            $this->manager->flush();
+            return new JsonResponse(null, Response::HTTP_NO_CONTENT);
+        }
+        return new JsonResponse(null, Response::HTTP_NOT_FOUND);
+    }
+
+    //DELETE
+    #[Route('/{id}', name: 'delete', methods: 'DELETE')]
+    public function delete(int $id): JsonResponse
+    {
+
+        $avis = $this->repository->findOneBy(['id' => $id]);
+
+        if ($avis) {
+
+            $this->manager->remove($avis);
+            $this->manager->flush();
+
+            return new JsonResponse(null, Response::HTTP_NO_CONTENT);
+        }
         return new JsonResponse(null, Response::HTTP_NOT_FOUND);
     }
 }
