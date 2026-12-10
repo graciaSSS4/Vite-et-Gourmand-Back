@@ -25,12 +25,9 @@ final class ThemeController extends AbstractController
     {
 
         $theme = $this->repository->findAll();
-        if ($theme) {
-            $responseData = $this->serializer->serialize($theme, 'json', ['groups' => 'theme:read']);
-            return new JsonResponse($responseData, Response::HTTP_OK, [], true);
-        }
 
-        return new JsonResponse(null, Response::HTTP_NOT_FOUND);
+        $responseData = $this->serializer->serialize($theme, 'json', ['groups' => 'theme:read']);
+        return new JsonResponse($responseData, Response::HTTP_OK, [], true);
     }
 
     //READ ONE

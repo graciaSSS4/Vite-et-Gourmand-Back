@@ -59,7 +59,17 @@ final class MenuController extends AbstractController
         return new JsonResponse($responseData, Response::HTTP_CREATED, ["Location" => $location], true);
     }
 
-    //READ
+    //READ ALL
+    #[Route(name: 'index', methods: 'GET')]
+    public function index(): JsonResponse
+    {
+        $menu = $this->repository->findAll();
+
+        $responseData = $this->serializer->serialize($menu, 'json', ['groups' => 'menu:read']);
+        return new JsonResponse($responseData, Response::HTTP_OK, [], true);
+    }
+
+    //READ ONE
     #[Route('/{id}', name: 'show', methods: 'GET')]
     public function show(int $id): JsonResponse
     {
