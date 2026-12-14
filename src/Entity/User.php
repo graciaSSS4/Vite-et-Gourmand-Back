@@ -117,7 +117,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getRoles(): array
     {
-        $roles = [$this->role->getLibelle()];
+        $roles = [];
+        if ($this->role) {
+            $roles = [$this->role->getLibelle()];
+        }
         // guarantee every user at least has ROLE_USER
         $roles[] = 'ROLE_USER';
 
