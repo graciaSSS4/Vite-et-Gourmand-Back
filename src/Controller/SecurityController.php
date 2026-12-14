@@ -26,6 +26,8 @@ final class SecurityController extends AbstractController
     ) {}
     //SINGIN
     #[Route('/registration', name: 'registration', methods: 'POST')]
+
+
     public function resgiter(Request $request, UserPasswordHasherInterface $userPasswordHasher): JsonResponse
     {
         $user = $this->serializer->deserialize($request->getContent(), User::class, 'json');

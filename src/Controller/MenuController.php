@@ -11,12 +11,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 
-
+#[OA\Tag(name: 'Menus')]
 #[Route('/api/menu', name: 'app_api_menu_')]
 final class MenuController extends AbstractController
 {
@@ -70,7 +72,12 @@ final class MenuController extends AbstractController
     }
 
     //READ ONE
+    /**
+     * Afficher un menu par son id
+     */
     #[Route('/{id}', name: 'show', methods: 'GET')]
+
+    #[OA()]
     public function show(int $id): JsonResponse
     {
 
