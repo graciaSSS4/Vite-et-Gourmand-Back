@@ -11,9 +11,9 @@ class HoraireFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
 
-        for ($i = 1; $i <= 7; $i++) {
+        foreach (['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'] as $jour) {
             $horaire = (new Horaire())
-                ->setJour("Jour $i")
+                ->setJour("$jour")
                 ->setHeureOuverture("12:00")
                 ->setHeureFermeture("23:00");
 
