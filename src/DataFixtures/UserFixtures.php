@@ -76,10 +76,6 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             // other fixtures can get this object using the UserFixtures::ADMIN_USER_REFERENCE constant
             $this->addReference("client_$i", $user);
         }
-
-
-
-
         $manager->flush();
     }
     public function getDependencies(): array
