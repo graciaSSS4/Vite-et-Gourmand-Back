@@ -17,8 +17,6 @@ class RegimeFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-
-
         $regimeVegetarien = new Regime();
         $regimeVegetarien->setLibelle('Végétarien');
         $manager->persist($regimeVegetarien);

@@ -16,6 +16,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
     ) {}
 
 
+
     /** @throws \Exception*/
     public function load(ObjectManager $manager): void
     {
@@ -71,7 +72,12 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             $user->setPassword($this->userPasswordHasher->hashPassword($user, 'password' . $i));
 
             $manager->persist($user);
+
+            // other fixtures can get this object using the UserFixtures::ADMIN_USER_REFERENCE constant
+            $this->addReference("client_$i", $user);
         }
+
+
 
 
         $manager->flush();
