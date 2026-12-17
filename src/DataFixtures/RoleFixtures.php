@@ -14,9 +14,6 @@ class RoleFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        // $product = new Product();
-        // $manager->persist($product);
-
 
         $roleAdmin = new Role();
         $roleAdmin->setLibelle('ROLE_ADMIN');
