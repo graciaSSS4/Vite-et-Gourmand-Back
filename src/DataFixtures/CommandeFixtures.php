@@ -23,7 +23,7 @@ class CommandeFixtures extends Fixture implements DependentFixtureInterface
         //Commande
 
         for ($i = 1; $i <= 20; $i++) {
-            $client = $this->getReference("client_$i", User::class);
+            $client = $this->getReference("client_" . random_int(1, UserFixtures::USER_NB_CLIENTS), User::class);
 
             $commande = (new Commande())
 
